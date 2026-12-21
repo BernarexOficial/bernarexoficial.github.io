@@ -3280,7 +3280,7 @@ function apiGrids(j) {
   return out;
 }
 async function apiRanges(ranges) {
-  const f = encodeURIComponent('sheets(properties(title),data(startRow,startColumn,rowData(values(formattedValue,hyperlink,textFormatRuns(format(link(uri))))))))');
+  const f = encodeURIComponent('sheets(properties(title),data(startRow,startColumn,rowData(values(formattedValue,hyperlink,textFormatRuns(format(link(uri)))))))');
   return apiGrids(await apiGet(`includeGridData=true&fields=${f}` + ranges.map(x => '&ranges=' + encodeURIComponent(x)).join('')));
 }
 const a1W = a1 => { const m = String(a1).match(/^([A-Z]+)\d*:([A-Z]+)\d*$/), c = s => [...s].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0); return m ? c(m[2]) - c(m[1]) + 1 : 1; };
